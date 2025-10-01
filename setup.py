@@ -22,6 +22,7 @@ cuda_flags = [
     '--expt-relaxed-constexpr',
     '-forward-unknown-to-host-compiler',
     '--use_fast_math',
+    '-lineinfo',
     '-std=c++20',
     '-O3',
     '-Xnvlink=--verbose',
@@ -46,6 +47,10 @@ elif target == 'h100':
 elif target == 'a100':
     cuda_flags.append('-DKITTENS_A100')
     cuda_flags.append('-arch=sm_80')
+elif target == 'b200':
+    cuda_flags.append('-DKITTENS_BLACKWELL')
+    cuda_flags.append('-DKITTENS_HOPPER')
+    cuda_flags.append('-arch=sm_100a')
 else:
     raise ValueError(f'Target {target} not supported')
 

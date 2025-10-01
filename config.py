@@ -63,12 +63,17 @@ sources = {
             'h100': 'kernels/torch_scaled/scaled_matmul.cu'
         }
     },
+    'matmul': {
+       'source_files': {
+            'b200': 'kernels/matmul/B200/matmul.cu'
+       }
+    },
 }
 
 ### WHICH KERNELS DO WE WANT TO BUILD?
 # (oftentimes during development work you don't need to redefine them all.)
 # kernels = ['attn', 'mamba2', 'hedgehog', 'fftconv', 'fused_rotary', 'based', 'fused_layernorm']
-kernels = ['fp8_gemm']
+kernels = ['matmul']
 
 ### WHICH GPU TARGET DO WE WANT TO BUILD FOR?
-target = 'h100'
+target = 'b200'
